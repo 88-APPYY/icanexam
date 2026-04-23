@@ -31,12 +31,15 @@ Page({
   
     return  minute.length > 1? minute+":"+second :"0"+minute+":"+second
   },
+  /**
+   * 生命周期函数--监听页面加载
+   */
   onLoad: function (options) {
     let subject = app.globalData.list[options.index]
     let err = wx.getStorageSync('errlist').length
     let total = subject.questions.length
     let correct = total - err  // 正确题数
-  
+
     // 更新用户统计数据（如果已登录）
     const userInfo = wx.getStorageSync('userInfo')
     if (userInfo) {
@@ -49,30 +52,15 @@ Page({
       stats.totalCorrect += correct  // 累计正确题数
       // 计算平均正确率
       const totalQuestions = stats.totalExams * total  // 总答题数（假设每次答题数量相同）
-      stats.avgAccuracy = totalQuestions > 0 
-        ? Math.round((stats.totalCorrect / totalQuestions) * 100) 
+      stats.avgAccuracy = totalQuestions > 0
+        ? Math.round((stats.totalCorrect / totalQuestions) * 100)
         : 0
       wx.setStorageSync('userStats', stats)
     }
-  
-    this.setData({
-      count: err,
-      percent: ((total - err) / total * 100).toFixed(0),
-      title: subject.bank,
-      time: this.getTime(app.globalData.start)
-    })
-  },
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad: function (options) {
-    let subject = app.globalData.list[options.index]
-    let err = wx.getStorageSync('errlist').length
-    let total = subject.questions.length
 
     this.setData({
       count: err,
-      percent: ((total-err)/total*100).toFixed(0),
+      percent: ((total - err) / total * 100).toFixed(0),
       title: subject.bank,
       time: this.getTime(app.globalData.start)
     })
