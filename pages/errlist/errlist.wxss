@@ -1,6 +1,54 @@
 @import "/template/checkboxgroup/checkboxgroup.wxss";
 @import "/template/radiogroup/radiogroup.wxss";
 
+page{
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  transition: background 0.5s ease;
+}
+
+.errlist-container {
+  min-height: 100vh;
+  transition: all 0.5s ease;
+}
+
+/* 暗色主题 */
+.errlist-container.dark-mode {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+page:has(.errlist-container.dark-mode) {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+/* 主题切换按钮 */
+.theme-toggle {
+  position: fixed;
+  top: 30rpx;
+  right: 30rpx;
+  z-index: 9999;
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:active {
+  transform: scale(0.9);
+}
+
+.theme-toggle .iconfont {
+  font-size: 40rpx;
+  color: white;
+  transition: transform 0.5s ease;
+}
+
 .error{
   background-color:rgba(244,177,173, 0.8);
   border: 2rpx solid #c35959;
@@ -12,12 +60,6 @@
  border: 2rpx solid #54a55f;
  border-radius: 6rpx;
 }
-
-page{
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  min-height: 100vh;
-}
-
 
 .v1 {
   height: 200rpx;
@@ -34,11 +76,17 @@ page{
 .v3 {
   height: 1000rpx;
   margin: 0 30rpx;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.98);
   border-radius: 20rpx;
   transform: translateY(-90rpx);
-  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.12);
   backdrop-filter: blur(10rpx);
+  transition: all 0.5s ease;
+}
+
+.errlist-container.dark-mode .v3 {
+  background: rgba(28, 28, 48, 0.98);
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.3);
 }
 
 .v3 >scroll-view {
@@ -65,10 +113,12 @@ page{
   width: 78vw;
   background-color: white;
   border: 2rpx solid #667eea;
+  font-weight: 500;
+  transition: all 0.3s ease;
 }
 
-
-
-
-
-
+.errlist-container.dark-mode .btn > .back {
+  background-color: rgba(28, 28, 48, 0.98);
+  border: 2rpx solid #667eea;
+  color: #667eea;
+}

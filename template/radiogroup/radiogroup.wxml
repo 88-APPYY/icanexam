@@ -1,12 +1,12 @@
 <template name="radio">
   <radio-group name="choose">
-    <view class="stem">
+    <view class="stem {{isDarkMode ? 'dark-mode' : ''}}">
       {{index+1}}、{{stem}}
     </view>
 
-    <view class="attr_value {{item.right===1? 'right': item.right==-1? 'error': ''}}" wx:for="{{options}}" wx:key="index">
+    <view class="attr_value {{item.right===1? 'right': item.right==-1? 'error': ''}} {{isDarkMode ? 'dark-mode' : ''}}" wx:for="{{options}}" wx:key="index">
       <radio value="{{item.code}}" checked="{{checked}}" disabled="{{isForbid}}"></radio>
-      <label class='radio_label'>
+      <label class='radio_label {{isDarkMode ? 'dark-mode' : ''}}'>
         <text>{{item.code}}</text>
         {{item.option}}
       </label>

@@ -1,6 +1,14 @@
 .stem{
   padding: 0 4rpx;
   margin: 20rpx 0 30rpx 0;
+  color: #333;
+  font-size: 32rpx;
+  line-height: 1.6;
+  transition: color 0.5s ease;
+}
+
+.stem.dark-mode {
+  color: #e0e0e0;
 }
 
 .attr_value {
@@ -9,20 +17,50 @@
   margin-top: 20rpx;
   margin-bottom: 8rpx;
   position: relative;
+  background-color: #f8f9fa;
+  border-radius: 12rpx;
+  border: 2rpx solid #e9ecef;
+  transition: all 0.3s ease;
+}
+
+.attr_value.dark-mode {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 2rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.attr_value.dark-mode.right {
+  background-color: rgba(84, 165, 95, 0.2);
+  border: 2rpx solid #54a55f;
+}
+
+.attr_value.dark-mode.error {
+  background-color: rgba(195, 89, 89, 0.2);
+  border: 2rpx solid #c35959;
 }
  
 .radio_label {
   display: flex;
   line-height: 80rpx;
   align-items: center;
+  color: #555;
+  transition: color 0.5s ease;
+}
+
+.radio_label.dark-mode {
+  color: #c0c0c0;
 }
 
 .radio_label>text{
   display: block;
   margin-right: 20rpx;
   margin-left: 10rpx;
+  font-weight: bold;
+  color: #667eea;
 }
 
+.radio_label.dark-mode>text {
+  color: #9ea8ff;
+}
 
 checkbox {
   background: none;
@@ -31,8 +69,7 @@ checkbox {
   height: 100%;
   top: 0;
   left: 0;
-}
- 
+} 
 
 checkbox .wx-checkbox-input{
   position: absolute;
@@ -44,12 +81,11 @@ checkbox .wx-checkbox-input{
   border-radius: 7rpx;
 }
  
- 
 checkbox .wx-checkbox-input.wx-checkbox-input-checked {
-  background-color: rgba(124, 182, 236, 0.5);
-  border-color: #458bf3;
+  background-color: rgba(102, 126, 234, 0.15);
+  border-color: #667eea;
+  border-radius: 12rpx;
 }
- 
  
 checkbox .wx-checkbox-input.wx-checkbox-input-checked::before {
   font-size: 0rpx; 
@@ -59,3 +95,15 @@ checkbox .wx-checkbox-input.wx-checkbox-input-disabled {
   border : 2rpx solid #999999;
   background : none;
  }
+
+.attr_value.right {
+  background-color: rgba(207, 236, 211, 0.8);
+  border: 2rpx solid #54a55f;
+  border-radius: 6rpx;
+}
+
+.attr_value.error {
+  background-color:rgba(244,177,173, 0.8);
+  border: 2rpx solid #c35959;
+  border-radius: 6rpx;
+}

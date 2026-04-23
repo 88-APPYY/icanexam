@@ -116,15 +116,16 @@ page:has(.exam-container.dark-mode) {
 .m1 {
   margin: 40rpx 30rpx 30rpx 30rpx;
   padding: 30rpx;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.98);
   border-radius: 20rpx;
-  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.12);
   backdrop-filter: blur(10rpx);
   transition: all 0.5s ease;
 }
 
 .exam-container.dark-mode .m1 {
-  background: rgba(30, 30, 50, 0.95);
+  background: rgba(28, 28, 48, 0.98);
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.3);
 }
 
 .head {
@@ -132,13 +133,13 @@ page:has(.exam-container.dark-mode) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1rpx solid #f0f0f0;
+  border-bottom: 2rpx solid #f0f0f0;
   margin-bottom: 20rpx;
   transition: border-color 0.5s ease;
 }
 
 .exam-container.dark-mode .head {
-  border-bottom: 1rpx solid #333;
+  border-bottom: 2rpx solid rgba(255, 255, 255, 0.1);
 }
 
 .tip {
@@ -158,14 +159,14 @@ page:has(.exam-container.dark-mode) {
 }
 
 .process {
-  background-color: #f8f8f8;
+  background-color: #f5f7fa;
   padding: 10rpx 24rpx;
   border-radius: 30rpx;
-  transition: background-color 0.5s ease;
+  transition: all 0.5s ease;
 }
 
 .exam-container.dark-mode .process {
-  background-color: #2a2a40;
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
 .process>text:first-child {
@@ -176,12 +177,12 @@ page:has(.exam-container.dark-mode) {
 
 .process>text:nth-child(2) {
   font-size: 32rpx;
-  color: #666;
+  color: #555;
   transition: color 0.5s ease;
 }
 
 .exam-container.dark-mode .process>text:nth-child(2) {
-  color: #999;
+  color: #aaa;
 }
 
 .submit {
@@ -204,17 +205,17 @@ page:has(.exam-container.dark-mode) {
 .m2 {
   margin: 20rpx 30rpx;
   padding: 30rpx;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.98);
   border-radius: 20rpx;
-  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.12);
   backdrop-filter: blur(10rpx);
   transition: all 0.5s ease;
 }
 
 .exam-container.dark-mode .m2 {
-  background: rgba(30, 30, 50, 0.95);
+  background: rgba(28, 28, 48, 0.98);
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.3);
 }
-
 
 .errorview {
   height: 100rpx;
@@ -242,20 +243,19 @@ page:has(.exam-container.dark-mode) {
   margin-right: 5rpx;
 }
 
-
 .x0 {
   margin-top: 20rpx;
   border: none;
   border-radius: 12rpx;
-  background-color: #f8f8f8;
+  background-color: #f8f9fa;
   padding: 20rpx;
-  color: #666;
+  color: #444;
   transition: all 0.5s ease;
 }
 
 .exam-container.dark-mode .x0 {
-  background-color: #252535;
-  color: #999;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ccc;
 }
 
 .x1 {
@@ -263,44 +263,83 @@ page:has(.exam-container.dark-mode) {
   padding: 20rpx 0;
   justify-content: space-around;
   align-items: center;
-  border-bottom: 1rpx solid #eee;
+  border-bottom: 2rpx solid #e9ecef;
   transition: border-color 0.5s ease;
 }
 
 .exam-container.dark-mode .x1 {
-  border-bottom: 1rpx solid #333;
+  border-bottom: 2rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.x1 > view:first-child {
+  color: #333;
+  transition: color 0.5s ease;
+}
+
+.exam-container.dark-mode .x1 > view:first-child {
+  color: #ddd;
 }
 
 .x1 > view:first-child >view {
   margin-top: 14rpx;
-  color: #11998e;
+  color: #2ecc71;
   text-align: center;
-  font-weight: 500;
+  font-weight: 600;
 }
+
+.exam-container.dark-mode .x1 > view:first-child >view {
+  color: #58d68d;
+}
+
+.x1 > view:last-child {
+  color: #333;
+  transition: color 0.5s ease;
+}
+
+.exam-container.dark-mode .x1 > view:last-child {
+  color: #ddd;
+}
+
 .x1 > view:last-child >view {
   margin-top: 14rpx;
   text-align: center;
-  color: #3a7bd5;
-  font-weight: 500;
+  color: #3498db;
+  font-weight: 600;
 }
+
+.exam-container.dark-mode .x1 > view:last-child >view {
+  color: #5dade2;
+}
+
 .x1 > view:nth-child(2) {
   width: 4rpx;
   height: 80rpx;
-  background-color: #efefef;
+  background-color: #e9ecef;
   transition: background-color 0.5s ease;
 }
 
 .exam-container.dark-mode .x1 > view:nth-child(2) {
-  background-color: #333;
+  background-color: rgba(255, 255, 255, 0.15);
 }
 
 .x2 {
   padding: 30rpx;
 }
 
+.x2 > view:first-child {
+  color: #333;
+  font-weight: 500;
+  transition: color 0.5s ease;
+}
+
+.exam-container.dark-mode .x2 > view:first-child {
+  color: #ddd;
+}
+
 .x2 > view:last-child{
-  color: black;
+  color: #222;
   margin-top: 16rpx;
+  line-height: 1.8;
   transition: color 0.5s ease;
 }
 

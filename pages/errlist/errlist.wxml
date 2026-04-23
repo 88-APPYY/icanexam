@@ -1,22 +1,27 @@
 <import src="/template/checkboxgroup/checkboxgroup.wxml"></import>
 <import src="/template/radiogroup/radiogroup.wxml"></import>
 
-<view class="v1"></view>
-<view class="v2">
-<view class="v3">
-  <scroll-view scroll-y="true">
-    <view class="group">
-      <view wx:for="{{errlist}}" wx:key="index" class="item">
-        <template wx:if="{{item.answer.length === 1}}" is="radio" data="{{...item,index,isForbid}}"></template>
-        <template wx:else is="checkbox" data="{{...item,index,isForbid}}"></template>
+<view class="errlist-container {{isDarkMode ? 'dark-mode' : ''}}">
+  <!-- 主题切换按钮 -->
+  <view class="theme-toggle" bindtap="toggleTheme">
+    <text class="iconfont {{isDarkMode ? 'icon-taiyang' : 'icon-yueliang'}}"></text>
+  </view>
+
+  <view class="v1"></view>
+  <view class="v2">
+  <view class="v3">
+    <scroll-view scroll-y="true">
+      <view class="group">
+        <view wx:for="{{errlist}}" wx:key="index" class="item">
+          <template wx:if="{{item.answer.length === 1}}" is="radio" data="{{...item,index,isForbid,isDarkMode}}"></template>
+          <template wx:else is="checkbox" data="{{...item,index,isForbid,isDarkMode}}"></template>
+        </view>
       </view>
-    </view>
-  </scroll-view>
-</view>
-</view>
+    </scroll-view>
+  </view>
+  </view>
 
-<view class="btn">
-  <button type="default"  class="back" size="mini" bindtap="go">返回</button>
+  <view class="btn">
+    <button type="default"  class="back" size="mini" bindtap="go">返回</button>
+  </view>
 </view>
-
-
