@@ -1,4 +1,9 @@
-<view class="user-container">
+<view class="user-container {{isDarkMode ? 'dark-mode' : ''}}">
+  <!-- 主题切换按钮 -->
+  <view class="theme-toggle" bindtap="toggleTheme">
+    <text class="iconfont {{isDarkMode ? 'icon-taiyang' : 'icon-yueliang'}}"></text>
+  </view>
+
   <!-- 登录区域 -->
   <view class="login-section" wx:if="{{!isLogin}}">
     <view class="login-icon">

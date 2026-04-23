@@ -1,10 +1,60 @@
 /**app.wxss**/
 @import "/static/iconfont.wxss"
 
+:root {
+  --bg-gradient-light: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --bg-gradient-dark: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  --card-bg-light: rgba(255, 255, 255, 0.95);
+  --card-bg-dark: rgba(30, 30, 50, 0.95);
+  --text-primary-light: #333;
+  --text-primary-dark: #e0e0e0;
+  --text-secondary-light: #666;
+  --text-secondary-dark: #999;
+  --border-color-light: #f0f0f0;
+  --border-color-dark: #333;
+  --process-bg-light: #f8f8f8;
+  --process-bg-dark: #2a2a40;
+  --x0-bg-light: #f8f8f8;
+  --x0-bg-dark: #252535;
+}
+
 /* 全局样式 */
 page {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
   line-height: 1.6;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* 主题切换按钮样式 */
+.theme-toggle {
+  position: fixed;
+  top: 30rpx;
+  right: 30rpx;
+  z-index: 9999;
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:active {
+  transform: scale(0.9);
+}
+
+.theme-toggle .iconfont {
+  font-size: 40rpx;
+  color: white;
+  transition: transform 0.5s ease;
+}
+
+.theme-toggle.dark-mode .iconfont {
+  transform: rotate(180deg);
 }
 
 /* 通用按钮样式 */

@@ -1,4 +1,9 @@
-<view class="index-container">
+<view class="index-container {{isDarkMode ? 'dark-mode' : ''}}">
+  <!-- 主题切换按钮 -->
+  <view class="theme-toggle" bindtap="toggleTheme">
+    <text class="iconfont {{isDarkMode ? 'icon-taiyang' : 'icon-yueliang'}}"></text>
+  </view>
+
   <!-- 头部欢迎区域 -->
   <view class="header-section">
     <view class="welcome-text">
