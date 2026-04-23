@@ -159,7 +159,7 @@ Page({
     })
   },
 
-  // 跳转到答题记录
+  // 跳转到错题集
   toRecord() {
     if (!this.data.isLogin) {
       wx.showToast({
@@ -169,7 +169,7 @@ Page({
       return
     }
     wx.navigateTo({
-      url: '/pages/record/record'
+      url: '/pages/errlist/errlist'
     })
   },
 
