@@ -1,46 +1,53 @@
 <!--pages/result/result.wxml-->
-<view class="v1"></view>
-<view class="v2">
-  <view class="v3">
+<view class="result-container {{isDarkMode ? 'dark-mode' : ''}}">
+  <!-- 主题切换按钮 -->
+  <view class="theme-toggle" bindtap="toggleTheme">
+    <text class="iconfont {{isDarkMode ? 'icon-taiyang' : 'icon-yueliang'}}"></text>
+  </view>
 
-    <view class="head">
-      <view></view>
-      {{title}}
-    </view>
-    <view class="score">
-      <view class="iconfont icon-yanhua"></view>
-      <text>{{percent}}</text>分
-    </view>
-    <view class="content">
-      <view>
+  <view class="v1"></view>
+  <view class="v2">
+    <view class="v3">
+
+      <view class="head">
+        <view></view>
+        {{title}}
+      </view>
+      <view class="score">
+        <view class="iconfont icon-yanhua"></view>
+        <text>{{percent}}</text>分
+      </view>
+      <view class="content">
         <view>
-          用时:
-          <view class="c1">{{time}}</view>
+          <view>
+            用时:
+            <view class="c1">{{time}}</view>
+          </view>
+        </view>
+        <view></view>
+        <view>
+          <view>
+            错题数:
+            <view class="c2">{{count}}</view>
+          </view>
+        </view>
+        <view></view>
+        <view>
+          <view>
+            正确率:
+            <view class="c3">{{percent}}%</view>
+          </view>
         </view>
       </view>
-      <view></view>
-      <view>
-        <view>
-          错题数:
-          <view class="c2">{{count}}</view>
-        </view>
-      </view>
-      <view></view>
-      <view>
-        <view>
-          正确率:
-          <view class="c3">{{percent}}%</view>
-        </view>
-      </view>
+
     </view>
 
+    <view class="btn">
+    </view>
   </view>
 
   <view class="btn">
+    <button type="default"  class="errbtn" size="mini" bindtap="go">查看错题</button>
+    <button type="default"  class="back" size="mini" bindtap="back">返回</button>
   </view>
-</view>
-
-<view class="btn">
-  <button type="default"  class="errbtn" size="mini" bindtap="go">查看错题</button>
-  <button type="default"  class="back" size="mini" bindtap="back">返回</button>
 </view>

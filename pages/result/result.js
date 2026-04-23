@@ -9,7 +9,17 @@ Page({
     title: '',
     percent: '',
     time: '',
-    count: ''
+    count: '',
+    isDarkMode: false
+  },
+
+  // 主题切换
+  toggleTheme() {
+    const newDarkMode = !this.data.isDarkMode
+    app.globalData.isDarkMode = newDarkMode
+    this.setData({
+      isDarkMode: newDarkMode
+    })
   },
 
   back() {
@@ -31,6 +41,7 @@ Page({
   
     return  minute.length > 1? minute+":"+second :"0"+minute+":"+second
   },
+
   onLoad: function (options) {
     let subject = app.globalData.list[options.index]
     let err = wx.getStorageSync('errlist').length
@@ -59,36 +70,27 @@ Page({
       count: err,
       percent: ((total - err) / total * 100).toFixed(0),
       title: subject.bank,
-      time: this.getTime(app.globalData.start)
+      time: this.getTime(app.globalData.start),
+      isDarkMode: app.globalData.isDarkMode
     })
-  },
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad: function (options) {
-    let subject = app.globalData.list[options.index]
-    let err = wx.getStorageSync('errlist').length
-    let total = subject.questions.length
-
-    this.setData({
-      count: err,
-      percent: ((total-err)/total*100).toFixed(0),
-      title: subject.bank,
-      time: this.getTime(app.globalData.start)
-    })
-  },
-
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady: function () {
-
   },
 
   /**
    * 生命周期函数--监听页面显示
    */
   onShow: function () {
+    // 同步全局主题状态
+    if (this.data.isDarkMode !== app.globalData.isDarkMode) {
+      this.setData({
+        isDarkMode: app.globalData.isDarkMode
+      })
+    }
+  },
+
+  /**
+   * 生命周期函数--监听页面初次渲染完成
+   */
+  onReady: function () {
 
   },
 

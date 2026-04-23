@@ -7,7 +7,17 @@ Page({
    */
   data: {
     errlist: [],
-    isForbid:true
+    isForbid:true,
+    isDarkMode: false
+  },
+
+  // 主题切换
+  toggleTheme() {
+    const newDarkMode = !this.data.isDarkMode
+    app.globalData.isDarkMode = newDarkMode
+    this.setData({
+      isDarkMode: newDarkMode
+    })
   },
 
   go() {
@@ -34,21 +44,27 @@ Page({
       })
     })
     this.setData({
-      errlist: errlistpro
+      errlist: errlistpro,
+      isDarkMode: app.globalData.isDarkMode
     })
-  },
-
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady: function () {
-
   },
 
   /**
    * 生命周期函数--监听页面显示
    */
   onShow: function () {
+    // 同步全局主题状态
+    if (this.data.isDarkMode !== app.globalData.isDarkMode) {
+      this.setData({
+        isDarkMode: app.globalData.isDarkMode
+      })
+    }
+  },
+
+  /**
+   * 生命周期函数--监听页面初次渲染完成
+   */
+  onReady: function () {
 
   },
 

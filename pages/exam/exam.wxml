@@ -36,8 +36,8 @@
     <form bindsubmit="submit">
       <!-- 选项组 -->
       <view class="group">
-        <template wx:if="{{subject.answer.length === 1}}" is="radio" data="{{...subject,index,checked}}"></template>
-        <template wx:else is="checkbox" data="{{...subject,index,checked}}"></template>
+        <template wx:if="{{subject.answer.length === 1}}" is="radio" data="{{...subject,index,checked,isDarkMode}}"></template>
+        <template wx:else is="checkbox" data="{{...subject,index,checked,isDarkMode}}"></template>
       </view>
       <!-- 确认按钮 -->
       <view class="submit" wx:if="{{!iscommit}}">
