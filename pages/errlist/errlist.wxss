@@ -1,0 +1,74 @@
+@import "/template/checkboxgroup/checkboxgroup.wxss";
+@import "/template/radiogroup/radiogroup.wxss";
+
+.error{
+  background-color:rgba(244,177,173, 0.8);
+  border: 2rpx solid #c35959;
+  border-radius: 6rpx;
+}
+
+.right{
+ background-color: rgba(207, 236, 211, 0.8);
+ border: 2rpx solid #54a55f;
+ border-radius: 6rpx;
+}
+
+page{
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+
+.v1 {
+  height: 200rpx;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.v2 {
+  height: 260rpx;
+  background: transparent;
+  transform: translateY(-20%);
+  border-radius: 20%;
+}
+
+.v3 {
+  height: 1000rpx;
+  margin: 0 30rpx;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  transform: translateY(-90rpx);
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10rpx);
+}
+
+.v3 >scroll-view {
+  height: 100%;
+  
+}
+
+.group{
+  padding: 20rpx;
+}
+
+.item {
+  margin-bottom: 80rpx;
+}
+
+.btn {
+  margin-top: 620rpx;
+}
+.btn > .back {
+  display: block;
+  margin-top: 20rpx;
+  color: #667eea;
+  border-radius: 50rpx;
+  width: 78vw;
+  background-color: white;
+  border: 2rpx solid #667eea;
+}
+
+
+
+
+
+

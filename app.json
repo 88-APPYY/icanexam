@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/exam/exam",
+    "pages/result/result",
+    "pages/errlist/errlist" ,
+    "pages/user/user" 
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#667eea",
+    "navigationBarTitleText": "我会答题",
+    "navigationBarTextStyle": "white"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+    "tabBar": {
+      "color": "#999",
+      "selectedColor": "#667eea",
+      "backgroundColor": "#fff",
+      "borderStyle": "white",
+      "list": [
+        {
+          "pagePath": "pages/index/index",
+          "text": "首页",
+          "iconPath": "static/icon/home.png",  
+          "selectedIconPath": "static/icon/home-selected.png"
+        },
+        {
+          "pagePath": "pages/user/user",
+          "text": "我的",
+          "iconPath": "static/icon/user.png",  
+          "selectedIconPath": "static/icon/user-selected.png"
+        }
+      ]
+    }
+  }

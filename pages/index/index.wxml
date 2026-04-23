@@ -1,0 +1,58 @@
+<view class="index-container">
+  <!-- 头部欢迎区域 -->
+  <view class="header-section">
+    <view class="welcome-text">
+      <view class="title">我会答题</view>
+      <view class="subtitle">提升你的知识水平</view>
+    </view>
+    <view class="header-decoration">
+      <text class="iconfont icon-shu"></text>
+    </view>
+  </view>
+
+  <!-- 开始练习按钮 -->
+  <view class="practice-section">
+    <view class="practice-circle" bindtap="go">
+      <view class="practice-inner">
+        <text class="iconfont icon-lianxi_"></text>
+        <view class="practice-text">开始练习</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 题库选择 -->
+  <view class="picker-section">
+    <picker bindchange="bindPickerChange" value="{{index}}" range="{{list}}">
+      <view class="picker-card">
+        <view class="picker-content">
+          <view class="picker-icon">
+            <text class="iconfont icon-tikuguanli"></text>
+          </view>
+          <view class="picker-info">
+            <view class="picker-label">当前题库</view>
+            <view class="picker-value">{{list[index]}}</view>
+          </view>
+        </view>
+        <text class="icon-v-right">→</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 功能卡片 -->
+  <view class="feature-cards">
+    <view class="card-item" bindtap="toErrList" >
+      <view class="card-icon">
+        <text class="iconfont icon-cuowukongxin"></text>
+      </view>
+      <view class="card-title" >错题集</view>
+      <view class="card-desc">复习错题，巩固知识</view>
+    </view>
+    <view class="card-item">
+      <view class="card-icon">
+        <text class="iconfont icon-shu"></text>
+      </view>
+      <view class="card-title">答题记录</view>
+      <view class="card-desc">查看历史答题情况</view>
+    </view>
+  </view>
+</view>

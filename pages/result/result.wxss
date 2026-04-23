@@ -1,0 +1,121 @@
+/* pages/result/result.wxss */
+page{
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+.v1 {
+  height: 300rpx;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.v2 {
+  height: 600rpx;
+  background: transparent;
+  transform: translateY(-50rpx);
+  border-radius: 16rpx;
+}
+
+.v3{
+  height: 480rpx;
+  margin: 0 30rpx;
+  padding: 30rpx;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  transform: translateY(-90rpx);
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10rpx);
+}
+
+
+.head {
+  display: flex;
+  align-items: center;
+  margin-top: 12rpx;
+  padding: 16rpx 12rpx 20rpx 12rpx;
+  color: #6e6a6a;
+  border-bottom: 2rpx solid #d8d5d5;
+}
+
+.head > view {
+  width: 5rpx;
+  height: 36rpx;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  margin-right: 12rpx;
+}
+
+.score {
+  margin-top: 20rpx;
+  height: 100rpx;
+  color: #6e6a6a;
+  font-size: 36rpx;
+  padding: 11rpx 6rpx;
+
+  display: flex;
+  align-items: center;
+}
+.score > view {
+  flex: 1;
+  font-size: 70rpx;
+  color: #e83518;
+  margin-left: 10rpx;
+}
+.score > text:last-child{
+  color: #097fe3;
+  font-size: 64rpx;
+  margin-right: 6rpx;
+}
+
+.content {
+  height: 186rpx;
+  margin-top: 20rpx;
+  padding: 0 20rpx;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border: 1rpx solid #e9e9e9;
+  color: #6e6a6a;
+}
+
+.content >view:nth-child(2n) {
+  width: 2rpx;
+  height: 120rpx;
+  background-color: #efefef;
+}
+
+.content >view:nth-child(2n+1) {
+  text-align: center;
+}
+
+.content >view:nth-child(2n+1) > view>view {
+  margin-top: 12rpx;
+}
+
+.c1 {
+  color: #097fe3;
+}
+.c2 {
+  color: #c66258;
+}
+.c3 {
+  color: #49a653;
+}
+
+.btn > .errbtn {
+  display: block;
+  color: white;
+  border-radius: 50rpx;
+  width: 78vw;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  box-shadow: 0 6rpx 15rpx rgba(102, 126, 234, 0.3);
+  border: none;
+}
+.btn > .back {
+  display: block;
+  margin-top: 20rpx;
+  color: #667eea;
+  border-radius: 50rpx;
+  width: 78vw;
+  background-color: white;
+  border: 2rpx solid #667eea;
+}

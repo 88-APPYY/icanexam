@@ -1,0 +1,188 @@
+/**index.wxss**/
+page {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+.index-container {
+  padding: 0 30rpx;
+}
+
+/* 头部区域 */
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 80rpx 0 60rpx;
+  color: white;
+}
+
+.welcome-text .title {
+  font-size: 56rpx;
+  font-weight: 700;
+  margin-bottom: 10rpx;
+}
+
+.welcome-text .subtitle {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+.header-decoration .iconfont {
+  font-size: 80rpx;
+  opacity: 0.3;
+}
+
+/* 练习按钮区域 */
+.practice-section {
+  display: flex;
+  justify-content: center;
+  margin: 80rpx 0;
+}
+
+.practice-circle {
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 4rpx solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10rpx);
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.practice-circle:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.practice-inner {
+  text-align: center;
+  color: white;
+}
+
+.practice-inner .iconfont {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.practice-text {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+/* 题库选择区域 */
+.picker-section {
+  margin: 60rpx 0;
+}
+
+.picker-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10rpx);
+}
+
+.picker-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.picker-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 30rpx;
+}
+
+.picker-icon .iconfont {
+  font-size: 36rpx;
+  color: white;
+}
+
+.picker-info {
+  flex: 1;
+}
+
+.picker-label {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.picker-value {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.icon-v-right {
+  color: #ddd;
+  font-size: 28rpx;
+  font-weight: 300;
+}
+
+/* 功能卡片区域 */
+.feature-cards {
+  display: flex;
+  gap: 30rpx;
+  margin-top: 60rpx;
+}
+
+.card-item {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 40rpx 30rpx;
+  text-align: center;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10rpx);
+  transition: all 0.3s ease;
+}
+
+.card-item:active {
+  transform: translateY(-5rpx);
+  box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.15);
+}
+
+.card-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20rpx;
+}
+
+.card-icon .iconfont {
+  font-size: 36rpx;
+  color: white;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.card-desc {
+  font-size: 24rpx;
+  color: #999;
+  line-height: 1.4;
+}
