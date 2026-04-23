@@ -15,7 +15,28 @@ Page({
     iscommit: false,
     isRight: false,
     mychoose: '',
-    rightNum: 0
+    rightNum: 0,
+    isDarkMode: false,
+    progressPercent: 0
+  },
+
+  // 主题切换
+  toggleTheme() {
+    const newDarkMode = !this.data.isDarkMode
+    app.globalData.isDarkMode = newDarkMode
+    this.setData({
+      isDarkMode: newDarkMode
+    })
+  },
+
+  // 计算进度条百分比
+  calculateProgress() {
+    const total = this.data.list.length
+    const current = this.data.index + 1
+    const percent = total > 0 ? (current / total) * 100 : 0
+    this.setData({
+      progressPercent: percent
+    })
   },
 
   submit(e) {
@@ -89,12 +110,18 @@ Page({
     }
 
     // 更新题目 回归初态
+    const newIndex = this.data.index + 1
     this.setData({
-      index: this.data.index +1,
-      subject: this.data.list[this.data.index + 1],
+      index: newIndex,
+      subject: this.data.list[newIndex],
       iscommit: false,
       mychoose: ''
     })
+    
+    // 更新进度条
+    setTimeout(() => {
+      this.calculateProgress()
+    }, 50)
   },
 
   judgeRadio(val,answer) {
@@ -116,21 +143,25 @@ Page({
       id: options.index,
       list: app.globalData.list[options.index].questions,
       subject: app.globalData.list[options.index].questions[this.data.index],
+      isDarkMode: app.globalData.isDarkMode
     })
-  },
-
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady: function () {
-
+    
+    // 初始化进度条
+    setTimeout(() => {
+      this.calculateProgress()
+    }, 50)
   },
 
   /**
    * 生命周期函数--监听页面显示
    */
   onShow: function () {
-
+    // 同步全局主题状态
+    if (this.data.isDarkMode !== app.globalData.isDarkMode) {
+      this.setData({
+        isDarkMode: app.globalData.isDarkMode
+      })
+    }
   },
 
   /**
@@ -141,6 +172,13 @@ Page({
       list: [],
       subject: []
     })
+  },
+
+  /**
+   * 生命周期函数--监听页面初次渲染完成
+   */
+  onReady: function () {
+
   },
 
   /**

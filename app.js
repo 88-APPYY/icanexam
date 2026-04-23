@@ -2,6 +2,7 @@
 App({
   globalData: {
     start: '',
+    isDarkMode: false,
     list: [{
         bank: 'java基础',
         questions: [{

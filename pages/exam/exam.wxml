@@ -1,66 +1,84 @@
 <import src="/template/checkboxgroup/checkboxgroup.wxml"></import>
 <import src="/template/radiogroup/radiogroup.wxml"></import>
 
+<view class="exam-container {{isDarkMode ? 'dark-mode' : ''}}">
+  <!-- 主题切换按钮 -->
+  <view class="theme-toggle" bindtap="toggleTheme">
+    <text class="iconfont {{isDarkMode ? 'icon-taiyang' : 'icon-yueliang'}}"></text>
+  </view>
 
-<!-- 选项模块 -->
-<view class="m1">
-  <!-- 头部 -->
-  <view class="head">
-    <view class="tip">
-      <view>{{subject.answer.length === 1 ? '单选题' : '多选题'}}</view>
+  <!-- 进度条 -->
+  <view class="progress-container">
+    <view class="progress-text">
+      <text class="progress-current">{{index+1}}</text>
+      <text class="progress-slash">/</text>
+      <text class="progress-total">{{list.length}}</text>
     </view>
-    <view class="process">
-      <text>{{index+1}}</text>
-      <text>/{{list.length}}</text>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{progressPercent}}%; transition: width 0.5s ease;"></view>
     </view>
   </view>
 
-  <!-- 表单 -->
-  <form bindsubmit="submit">
-    <!-- 选项组 -->
-    <view class="group">
-      <template wx:if="{{subject.answer.length === 1}}" is="radio" data="{{...subject,index,checked}}"></template>
-      <template wx:else is="checkbox" data="{{...subject,index,checked}}"></template>
-    </view>
-    <!-- 确认按钮 -->
-    <view class="submit" wx:if="{{!iscommit}}">
-      <button type="default" form-type="submit" class="subbtn" size="mini">确认</button>
-    </view>
-  </form>
-</view>
-
-<!-- 详解模块 -->
-<view wx:if="{{iscommit}}" class="m2">
-  <!-- 错误提示 -->
-  <view class="errorview errorbg" wx:if="{{!isRight}}">
-    <text class="iconfont icon-cuowukongxin"></text>
-    回答错误
-  </view>
-  <view class="errorview rightbg" wx:else>
-    <text class="iconfont icon-kongxinduigou"></text>
-    回答正确
-  </view>
-
-  <!-- 答案详解 -->
-  <view class="x0">
-    <!-- 答案 -->
-    <view class="x1">
-      <view>参考答案：
-        <view>{{subject.answer}}</view>
+  <!-- 选项模块 -->
+  <view class="m1">
+    <!-- 头部 -->
+    <view class="head">
+      <view class="tip">
+        <view>{{subject.answer.length === 1 ? '单选题' : '多选题'}}</view>
       </view>
-      <view></view>
-      <view>您选择的答案:
-        <view>{{mychoose}}</view>
+      <view class="process">
+        <text>{{index+1}}</text>
+        <text>/{{list.length}}</text>
       </view>
     </view>
-    <!-- 解析 -->
-    <view class="x2">
-      <view>参考解析: </view>
-      <view>{{subject.analysis.length> 0 ? subject.analysis: '暂无'}}</view>
-    </view>
+
+    <!-- 表单 -->
+    <form bindsubmit="submit">
+      <!-- 选项组 -->
+      <view class="group">
+        <template wx:if="{{subject.answer.length === 1}}" is="radio" data="{{...subject,index,checked}}"></template>
+        <template wx:else is="checkbox" data="{{...subject,index,checked}}"></template>
+      </view>
+      <!-- 确认按钮 -->
+      <view class="submit" wx:if="{{!iscommit}}">
+        <button type="default" form-type="submit" class="subbtn" size="mini">确认</button>
+      </view>
+    </form>
   </view>
-  <!-- 下一题按钮 -->
-  <view class="submit">
-    <button type="default"  class="subbtn" size="mini" bindtap="next">下一题</button>
+
+  <!-- 详解模块 -->
+  <view wx:if="{{iscommit}}" class="m2">
+    <!-- 错误提示 -->
+    <view class="errorview errorbg" wx:if="{{!isRight}}">
+      <text class="iconfont icon-cuowukongxin"></text>
+      回答错误
+    </view>
+    <view class="errorview rightbg" wx:else>
+      <text class="iconfont icon-kongxinduigou"></text>
+      回答正确
+    </view>
+
+    <!-- 答案详解 -->
+    <view class="x0">
+      <!-- 答案 -->
+      <view class="x1">
+        <view>参考答案：
+          <view>{{subject.answer}}</view>
+        </view>
+        <view></view>
+        <view>您选择的答案:
+          <view>{{mychoose}}</view>
+        </view>
+      </view>
+      <!-- 解析 -->
+      <view class="x2">
+        <view>参考解析: </view>
+        <view>{{subject.analysis.length> 0 ? subject.analysis: '暂无'}}</view>
+      </view>
+    </view>
+    <!-- 下一题按钮 -->
+    <view class="submit">
+      <button type="default"  class="subbtn" size="mini" bindtap="next">下一题</button>
+    </view>
   </view>
 </view>

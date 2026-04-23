@@ -2,6 +2,44 @@
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   min-height: 100vh;
   padding-bottom: 50rpx;
+  transition: all 0.5s ease;
+}
+
+/* 暗色主题 */
+.user-container.dark-mode {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+page:has(.user-container.dark-mode) {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+/* 主题切换按钮 */
+.theme-toggle {
+  position: fixed;
+  top: 30rpx;
+  right: 30rpx;
+  z-index: 9999;
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:active {
+  transform: scale(0.9);
+}
+
+.theme-toggle .iconfont {
+  font-size: 40rpx;
+  color: white;
+  transition: transform 0.5s ease;
 }
   
 /* 登录区域 */
@@ -117,7 +155,7 @@
 .stats {
   display: flex;
   justify-content: space-around;
-  background: rgba(255,255,255,0.15);
+  background: rgba(255, 255, 255, 0.15);
   border-radius: 20rpx;
   padding: 30rpx 20rpx;
   backdrop-filter: blur(10rpx);
@@ -147,6 +185,11 @@
   border-radius: 20rpx;
   box-shadow: 0 8rpx 30rpx rgba(0,0,0,0.1);
   overflow: hidden;
+  transition: all 0.5s ease;
+}
+
+.user-container.dark-mode .func-list {
+  background-color: rgba(30, 30, 50, 0.95);
 }
 
 .func-item {
@@ -162,9 +205,17 @@
   border-bottom: none;
 }
 
+.user-container.dark-mode .func-item {
+  border-bottom: 1rpx solid #333;
+}
+
 .func-item:active {
   background-color: #f8f9fa;
   transform: scale(0.98);
+}
+
+.user-container.dark-mode .func-item:active {
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 .func-icon {
@@ -192,11 +243,21 @@
   font-weight: 500;
   color: #333;
   margin-bottom: 8rpx;
+  transition: color 0.5s ease;
+}
+
+.user-container.dark-mode .func-title {
+  color: #e0e0e0;
 }
 
 .func-desc {
   font-size: 26rpx;
   color: #999;
+  transition: color 0.5s ease;
+}
+
+.user-container.dark-mode .func-desc {
+  color: #888;
 }
 
 .func-item .icon-v-right {

@@ -36,3 +36,11 @@
 .icon-kongxinduigou:before {
   content: "\ed1b";
 }
+
+.icon-yueliang:before {
+  content: "\e650";
+}
+
+.icon-taiyang:before {
+  content: "\e64f";
+}

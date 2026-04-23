@@ -6,7 +6,28 @@ Page({
    */
   data: {
     index: 0,
-    list:[]
+    list:[],
+    isDarkMode: false
+  },
+
+  toggleTheme() {
+    const newDarkMode = !this.data.isDarkMode
+    app.globalData.isDarkMode = newDarkMode
+    this.setData({
+      isDarkMode: newDarkMode
+    })
+    this.updatePageTheme(newDarkMode)
+  },
+
+  updatePageTheme(isDark) {
+    const pages = getCurrentPages()
+    pages.forEach(page => {
+      if (page.setData) {
+        page.setData({
+          isDarkMode: isDark
+        })
+      }
+    })
   },
 
   go() {
@@ -30,7 +51,8 @@ Page({
    */
   onLoad: function (options) {
     this.setData({
-      list: app.globalData.list.map(item => {return item.bank})
+      list: app.globalData.list.map(item => {return item.bank}),
+      isDarkMode: app.globalData.isDarkMode
     })
   },
 

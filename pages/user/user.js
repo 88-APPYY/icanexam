@@ -9,18 +9,38 @@ Page({
     },
     totalExams: 0,    // 总答题次数
     totalCorrect: 0,  // 总正确题数
-    avgAccuracy: 0    // 平均正确率
+    avgAccuracy: 0,   // 平均正确率
+    isDarkMode: false
+  },
+
+  // 主题切换
+  toggleTheme() {
+    const newDarkMode = !this.data.isDarkMode
+    app.globalData.isDarkMode = newDarkMode
+    this.setData({
+      isDarkMode: newDarkMode
+    })
   },
 
   onLoad() {
     // 检查是否已登录
     this.checkLoginStatus()
+    // 初始化主题状态
+    this.setData({
+      isDarkMode: app.globalData.isDarkMode
+    })
   },
 
   onShow() {
     // 页面显示时重新加载数据
     if (this.data.isLogin) {
       this.loadUserStats()
+    }
+    // 同步全局主题状态
+    if (this.data.isDarkMode !== app.globalData.isDarkMode) {
+      this.setData({
+        isDarkMode: app.globalData.isDarkMode
+      })
     }
   },
 

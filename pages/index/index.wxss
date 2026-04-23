@@ -2,10 +2,50 @@
 page {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   min-height: 100vh;
+  transition: background 0.5s ease;
 }
 
 .index-container {
   padding: 0 30rpx;
+  transition: all 0.5s ease;
+}
+
+/* 暗色主题 */
+.index-container.dark-mode {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  min-height: 100vh;
+}
+
+page:has(.index-container.dark-mode) {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+/* 主题切换按钮 */
+.theme-toggle {
+  position: fixed;
+  top: 30rpx;
+  right: 30rpx;
+  z-index: 9999;
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:active {
+  transform: scale(0.9);
+}
+
+.theme-toggle .iconfont {
+  font-size: 40rpx;
+  color: white;
+  transition: transform 0.5s ease;
 }
 
 /* 头部区域 */
@@ -15,6 +55,7 @@ page {
   align-items: center;
   padding: 80rpx 0 60rpx;
   color: white;
+  transition: all 0.5s ease;
 }
 
 .welcome-text .title {
@@ -89,6 +130,11 @@ page {
   justify-content: space-between;
   box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(10rpx);
+  transition: all 0.5s ease;
+}
+
+.index-container.dark-mode .picker-card {
+  background: rgba(30, 30, 50, 0.95);
 }
 
 .picker-content {
@@ -121,12 +167,22 @@ page {
   font-size: 26rpx;
   color: #999;
   margin-bottom: 8rpx;
+  transition: color 0.5s ease;
+}
+
+.index-container.dark-mode .picker-label {
+  color: #888;
 }
 
 .picker-value {
   font-size: 32rpx;
   color: #333;
   font-weight: 500;
+  transition: color 0.5s ease;
+}
+
+.index-container.dark-mode .picker-value {
+  color: #e0e0e0;
 }
 
 .icon-v-right {
@@ -151,6 +207,10 @@ page {
   box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(10rpx);
   transition: all 0.3s ease;
+}
+
+.index-container.dark-mode .card-item {
+  background: rgba(30, 30, 50, 0.95);
 }
 
 .card-item:active {
@@ -179,10 +239,20 @@ page {
   font-weight: 600;
   color: #333;
   margin-bottom: 10rpx;
+  transition: color 0.5s ease;
+}
+
+.index-container.dark-mode .card-title {
+  color: #e0e0e0;
 }
 
 .card-desc {
   font-size: 24rpx;
   color: #999;
   line-height: 1.4;
+  transition: color 0.5s ease;
+}
+
+.index-container.dark-mode .card-desc {
+  color: #888;
 }
