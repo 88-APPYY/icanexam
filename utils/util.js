@@ -14,6 +14,16 @@ const formatNumber = n => {
   return n[1] ? n : `0${n}`
 }
 
+const judgeRadio = (val, answer) => {
+  return answer.indexOf(val) > -1
+}
+
+const judgeCheckbox = (val, answer) => {
+  return (val.length === answer.length && Array.from(new Set([...val, ...answer])).length === answer.length)
+}
+
 module.exports = {
-  formatTime
+  formatTime,
+  judgeRadio,
+  judgeCheckbox
 }

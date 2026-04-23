@@ -1,4 +1,6 @@
 const app = getApp()
+const util = require('../../utils/util.js')
+
 Page({
 
   /**
@@ -26,7 +28,7 @@ Page({
 
     // 单选
     if(answer.length == 1) {
-      if(this.judgeRadio(choose, answer)) {
+      if(util.judgeRadio(choose, answer)) {
         //正确
         this.setData({
           isRight: true,
@@ -44,7 +46,7 @@ Page({
 
     // 多选
     if(answer.length > 1) {
-      if(this.judgeCheckbox(choose, answer)) {
+      if(util.judgeCheckbox(choose, answer)) {
         //正确
         this.setData({
           isRight: true,
@@ -97,13 +99,6 @@ Page({
     })
   },
 
-  judgeRadio(val,answer) {
-    return answer.indexOf(val) > -1
-  },
-  judgeCheckbox(val, answer) {
-    return (val.length === answer.length && Array.from(new Set([...val, ...answer])).length === answer.length)
-  },
-  
   /**
    * 生命周期函数--监听页面加载
    */
